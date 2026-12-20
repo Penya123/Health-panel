@@ -1,0 +1,9 @@
+servicios:
+  - nombre: "Filebrowser"
+    puerto: "8080"
+  - nombre: "Vaultwarden"
+    puerto: "8081"
+  - nombre: "Dockge"
+    puerto: "5001"
+  - nombre: "Grafana"
+    puerto: "3000"
