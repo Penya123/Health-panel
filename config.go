@@ -9,23 +9,22 @@ import (
 
 type Servicio struct {
 	Nombre string `yaml:"nombre"`
-	Puerto string `yaml:"puerto"`
+	Url    string `yaml:"url"`
 }
 
-type Server struct {
+type Config struct {
 	Servicios []Servicio `yaml:"servicios"`
 }
 
-func cargarServer(ruta string) (Server, error) {
-	var s Server
+func cargarServer(ruta string) (Config, error) {
+	var s Config
 
 	data, err := os.ReadFile(ruta)
 	if err != nil {
-		return s, fmt.Errorf("No se pudo leer %s. %w", ruta, err)
+		return s, fmt.Errorf("no se pudo leer %s: %w", ruta, err)
 	}
-
 	if err := yaml.Unmarshal(data, &s); err != nil {
-		return s, fmt.Errorf("Ubo un error al leer el yaml. %w", err)
+		return s, fmt.Errorf("hubo un error al leer el yaml: %w", err)
 	}
 
 	return s, nil
