@@ -14,11 +14,11 @@ type Config struct {
 }
 
 type Status struct {
-	Name       string `json:"nombre"`
-	Up         bool   `json:"Up"`
-	StatusCode int    `json:"StatusCode"`
+	Name       string `json:"name"`
+	Up         bool   `json:"up"`
+	StatusCode int    `json:"statusCode"`
 }
 
 type Respuesta struct {
-	Respuesta []Status `json:"Respuesta"`
+	Respuesta []Status `json:"services"`
 }

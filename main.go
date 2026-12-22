@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"sync"
+	"os"
 )
 
 func healthHandler(w http.ResponseWriter, r *http.Request) {
@@ -13,26 +15,27 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(h)
 }
 
-func checkHandler(w http.ResponseWriter, r *http.Request) {
-	cfn, err := cargarServer("./config.yaml")
-	if err != nil {
-		log.Fatal(err)
-	}
+func checkHandler(cfn Config) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		var res Respuesta
+		var wg sync.WaitGroup
 
-	var res Respuesta
-	//var wg sync.WaitGroup
+		for i := range cfn.Servicios {
+			wg.Add(1)
+			go func(){
+				defer wg.Done()
+				res.Respuesta = append(res.Respuesta, Revisar(cfn.Servicios[i]))
+			}()
+		}
+		wg.Wait()
 
-	for i := range cfn.Servicios {
-		//wg.Add(1)
-		res.Respuesta = append(res.Respuesta, Revisar(cfn.Servicios[i]))
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(res)
 	}
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(res)
-	//wg.Wait()
 }
 
 func main() {
-	cfn, err := cargarServer("./config.yaml")
+	cfn, err := cargarConfig("./config.yaml")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -40,11 +43,11 @@ func main() {
 		fmt.Println(cfn.Servicios[i])
 	}
 
-	//for i in range
+	puerto := os.Getenv("PORT")
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", healthHandler)
-	mux.HandleFunc("GET /status", checkHandler)
-	log.Println("Esuchando en :8080")
-	log.Fatal(http.ListenAndServe(":8080", mux))
+	mux.HandleFunc("GET /status", checkHandler(cfn))
+	log.Println("Escuchando en", puerto)
+	log.Fatal(http.ListenAndServe(puerto, mux))
 }
