@@ -16,7 +16,8 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 func checkHandler(w http.ResponseWriter, r *http.Request) {
 	cfn, err := cargarServer("./config.yaml")
 	if err != nil {
-		log.Fatal(err)
+		http.Error(w, "no pude leer la configuración", http.StatusInternalServerError)
+		return
 	}
 
 	var res Respuesta
