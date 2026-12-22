@@ -9,7 +9,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-func cargarServer(ruta string) (Config, error) {
+func cargarConfig(ruta string) (Config, error) {
 	var s Config
 
 	data, err := os.ReadFile(ruta)
