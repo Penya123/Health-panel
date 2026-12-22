@@ -20,5 +20,5 @@ type Status struct {
 }
 
 type Respuesta struct {
-	Respuesta []Status `json:"response"`
+	Respuesta []Status `json:"services"`
 }

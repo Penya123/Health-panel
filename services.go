@@ -33,9 +33,6 @@ func Revisar(s Servicio) Status {
 	}
 
 	defer resp.Body.Close()
-	if resp.StatusCode >= 400 {
-		return Status{Name: s.Nombre, Up: false, StatusCode: resp.StatusCode}
-	}
-	return Status{Name: s.Nombre, Up: true, StatusCode: resp.StatusCode}
+	return Status{Name: s.Nombre, Up: resp.StatusCode <= 400, StatusCode: resp.StatusCode}
 
 }
