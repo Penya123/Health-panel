@@ -13,8 +13,12 @@ type Config struct {
 	Servicios []Servicio `yaml:"servicios"`
 }
 
-type Resultado struct {
+type Status struct {
 	Name       string `json:"nombre"`
 	Up         bool   `json:"Up"`
 	StatusCode int    `json:"StatusCode"`
+}
+
+type Respuesta struct {
+	Respuesta []Status `json:"Respuesta"`
 }

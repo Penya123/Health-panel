@@ -23,19 +23,19 @@ func cargarServer(ruta string) (Config, error) {
 	return s, nil
 }
 
-func Revisar(s Servicio) Resultado {
+func Revisar(s Servicio) Status {
 	cliente := &http.Client{Timeout: 3 * time.Second}
 
 	resp, err := cliente.Get(s.Url)
 	if err != nil {
 		fmt.Println("Caido: ", err)
-		return Resultado{Name: s.Nombre, Up: false, StatusCode: 0}
+		return Status{Name: s.Nombre, Up: false, StatusCode: 0}
 	}
 
 	defer resp.Body.Close()
 	if resp.StatusCode >= 400 {
-		return Resultado{Name: s.Nombre, Up: false, StatusCode: resp.StatusCode}
+		return Status{Name: s.Nombre, Up: false, StatusCode: resp.StatusCode}
 	}
-	return Resultado{Name: s.Nombre, Up: true, StatusCode: resp.StatusCode}
+	return Status{Name: s.Nombre, Up: true, StatusCode: resp.StatusCode}
 
 }
