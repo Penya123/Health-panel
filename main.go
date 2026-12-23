@@ -44,10 +44,14 @@ func main() {
 	}
 
 	puerto := os.Getenv("PORT")
+	if puerto == "" {
+		puerto = "8080"
+	}
+	direccion := fmt.Sprintf(":%s", puerto)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", healthHandler)
 	mux.HandleFunc("GET /status", checkHandler(cfn))
-	log.Println("Escuchando en", puerto)
-	log.Fatal(http.ListenAndServe(puerto, mux))
+	log.Println("Escuchando en", direccion)
+	log.Fatal(http.ListenAndServe(direccion, mux))
 }
