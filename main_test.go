@@ -64,8 +64,8 @@ func TestCheckHandler(t *testing.T) {
 		t.Errorf("Content-Type %q, esperaba application/json", ct)
 	}
 
-	var s Status
-	if err := json.NewDecoder(req.Body).Decode(&s); err != nil {
+	var res Respuesta
+	if err := json.NewDecoder(rec.Body).Decode(&res); err != nil {
 		t.Fatalf("la respuesta no es un JSON válido: %v", err)
 	}
 
