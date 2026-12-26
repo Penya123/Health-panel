@@ -17,17 +17,20 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 
 func checkHandler(cfn Config) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		var res Respuesta
+		resultados := make([]Status, len(cfn.Servicios))
 		var wg sync.WaitGroup
 
-		for i := range cfn.Servicios {
+		for i, s := range cfn.Servicios {
 			wg.Add(1)
 			go func(){
 				defer wg.Done()
-				res.Respuesta = append(res.Respuesta, Revisar(cfn.Servicios[i]))
+				// res.Respuesta = append(res.Respuesta, Revisar(cfn.Servicios[i]))
+				resultados[i] = Revisar(s)
 			}()
 		}
 		wg.Wait()
+
+		res := Respuesta{Respuesta: resultados}
 
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(res)
