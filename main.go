@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"html/template"
 	"log"
 	"net/http"
 	"os"
@@ -14,17 +15,28 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(h)
 }
 
-func checkHandler(cfn Config) http.HandlerFunc {
+func checkHandler(cfg Config) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 
-		res := checker(cfn)
+		res := checkAll(cfg)
 
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(res)
 	}
 }
 
+func TemplateHandler(cfg Config) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		res := checkAll(cfg)
+		if err := plantilla.Execute(w, res); err != nil {
+			http.Error(w, "error al renderizar", http.StatusInternalServerError)
+		}
+	}
+}
+
 func main() {
+
+	// Cargar configuración
 	cfn, err := cargarConfig("./config.yaml")
 	if err != nil {
 		log.Fatal(err)
@@ -33,6 +45,10 @@ func main() {
 		fmt.Println(cfn.Servicios[i])
 	}
 
+	// Cargar template
+	var plantilla = template.Must(template.ParseFiles("templates/index.html"))
+
+	// Cargar puerto
 	puerto := os.Getenv("PORT")
 	if puerto == "" {
 		puerto = "8080"
@@ -42,6 +58,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", healthHandler)
 	mux.HandleFunc("GET /status", checkHandler(cfn))
+	mux.HandleFunc("GET /{$}", TemplateHandler(cfn))
 	log.Println("Escuchando en", direccion)
 	log.Fatal(http.ListenAndServe(direccion, mux))
 }

@@ -1,0 +1,9 @@
+<ul>
+{{range .}}
+  <li>
+    {{.Nombre}}
+    {{if .Up}}<span style="color:green">Up</span>{{else}}<span style="color:red">Down</span>{{end}}
+    Status Code: {{.StatusCode}}
+  </li>
+{{end}}
+</ul>
