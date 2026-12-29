@@ -25,7 +25,7 @@ func checkHandler(cfg Config) http.HandlerFunc {
 	}
 }
 
-func TemplateHandler(cfg Config) http.HandlerFunc {
+func TemplateHandler(cfg Config, plantilla *template.Template) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		res := checkAll(cfg)
 		if err := plantilla.Execute(w, res); err != nil {
@@ -58,7 +58,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", healthHandler)
 	mux.HandleFunc("GET /status", checkHandler(cfn))
-	mux.HandleFunc("GET /{$}", TemplateHandler(cfn))
+	mux.HandleFunc("GET /{$}", TemplateHandler(cfn, plantilla))
 	log.Println("Escuchando en", direccion)
 	log.Fatal(http.ListenAndServe(direccion, mux))
 }
