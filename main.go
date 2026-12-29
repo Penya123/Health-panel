@@ -28,7 +28,8 @@ func checkHandler(cfg Config) http.HandlerFunc {
 func TemplateHandler(cfg Config, plantilla *template.Template) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		res := checkAll(cfg)
-		if err := plantilla.Execute(w, res); err != nil {
+		if err := plantilla.Execute(w, res.Respuesta); err != nil {
+			log.Println("error al renderizar:", err)
 			http.Error(w, "error al renderizar", http.StatusInternalServerError)
 		}
 	}
