@@ -1,6 +1,7 @@
 package main
 
 import (
+	"embed"
 	"encoding/json"
 	"fmt"
 	"html/template"
@@ -8,6 +9,10 @@ import (
 	"net/http"
 	"os"
 )
+
+//go:embed templates/index.html
+var archivos embed.FS
+var plantilla = template.Must(template.ParseFS(archivos, "templates/index.html"))
 
 func healthHandler(w http.ResponseWriter, r *http.Request) {
 	h := health{Status: "ok"}
@@ -45,9 +50,6 @@ func main() {
 	for i := range cfn.Servicios {
 		fmt.Println(cfn.Servicios[i])
 	}
-
-	// Cargar template
-	var plantilla = template.Must(template.ParseFiles("templates/index.html"))
 
 	// Cargar puerto
 	puerto := os.Getenv("PORT")
