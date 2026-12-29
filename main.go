@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"sync"
 	"os"
 )
 
@@ -17,20 +16,8 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 
 func checkHandler(cfn Config) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		resultados := make([]Status, len(cfn.Servicios))
-		var wg sync.WaitGroup
 
-		for i, s := range cfn.Servicios {
-			wg.Add(1)
-			go func(){
-				defer wg.Done()
-				// res.Respuesta = append(res.Respuesta, Revisar(cfn.Servicios[i]))
-				resultados[i] = Revisar(s)
-			}()
-		}
-		wg.Wait()
-
-		res := Respuesta{Respuesta: resultados}
+		res := checker(cfn)
 
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(res)

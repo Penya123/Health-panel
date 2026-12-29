@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"sync"
 	"time"
 
 	"gopkg.in/yaml.v3"
@@ -35,4 +36,20 @@ func Revisar(s Servicio) Status {
 	defer resp.Body.Close()
 	return Status{Name: s.Nombre, Up: resp.StatusCode <= 400, StatusCode: resp.StatusCode}
 
+}
+
+func checker(cfg Config) Respuesta {
+	resultados := make([]Status, len(cfg.Servicios))
+	var wg sync.WaitGroup
+
+	for i, s := range cfg.Servicios {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			resultados[i] = Revisar(s)
+		}()
+	}
+	wg.Wait()
+
+	return Respuesta{Respuesta: resultados}
 }
