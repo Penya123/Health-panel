@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Health panel</title>
+</head>
+<body>
+    <ul>
+    {{range .}}
+      <li>
+        {{.Name}}
+        {{if .Up}}<span style="color:green">Up</span>{{else}}<span style="color:red">Down</span>{{end}}
+        Status Code: {{.StatusCode}}
+      </li>
+    {{end}}
+    </ul>
+
+</body>
+</html>

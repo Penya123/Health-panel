@@ -38,7 +38,7 @@ func Revisar(s Servicio) Status {
 
 }
 
-func checker(cfg Config) Respuesta {
+func checkAll(cfg Config) Respuesta {
 	resultados := make([]Status, len(cfg.Servicios))
 	var wg sync.WaitGroup
 
