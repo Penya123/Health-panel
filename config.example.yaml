@@ -1,0 +1,6 @@
+# Copia este archivo a config.yaml y ajusta los servicios a vigilar.
+servicios:
+  - nombre: "Grafana"
+    url: "http://localhost:3000/api/health"
+  - nombre: "Prometheus"
+    url: "http://localhost:9090/-/healthy"
