@@ -42,9 +42,13 @@ func TemplateHandler(cfg Config, plantilla *template.Template) http.HandlerFunc 
 }
 
 func main() {
-
 	// Cargar configuración
-	cfn, err := cargarConfig("./config.yaml")
+	ruta := os.Getenv("CONFIG_PATH")
+	if ruta == "" {
+		ruta = "./config.yaml"
+	}
+
+	cfn, err := cargarConfig(ruta)
 	if err != nil {
 		log.Fatal(err)
 	}
