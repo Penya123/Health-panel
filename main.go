@@ -17,7 +17,9 @@ var plantilla = template.Must(template.ParseFS(archivos, "templates/index.html")
 func healthHandler(w http.ResponseWriter, r *http.Request) {
 	h := health{Status: "ok"}
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(h)
+	if err := json.NewEncoder(w).Encode(h); err != nil {
+		log.Println("error al códificar /health:", err)
+	}
 }
 
 func checkHandler(cfg Config) http.HandlerFunc {
@@ -26,7 +28,9 @@ func checkHandler(cfg Config) http.HandlerFunc {
 		res := checkAll(cfg)
 
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(res)
+		if err := json.NewEncoder(w).Encode(res); err != nil {
+			log.Println("error al códificar /health:", err)
+		}
 	}
 }
 

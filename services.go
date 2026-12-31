@@ -33,7 +33,7 @@ func Revisar(s Servicio) Status {
 		return Status{Name: s.Nombre, Up: false, StatusCode: 0}
 	}
 
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	return Status{Name: s.Nombre, Up: resp.StatusCode <= 400, StatusCode: resp.StatusCode}
 
 }
